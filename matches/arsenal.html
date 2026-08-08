@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro-Score Matrix | Arsenal vs Coventry</title>
+    <style>
+        body { background-color: #0b0c10; color: #c5c6c7; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 15px; display: flex; justify-content: center; }
+        .matrix-container { width: 100%; max-width: 1000px; background: #1f2833; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 1px solid #45f3ff; box-sizing: border-box; }
+        h1, h2 { color: #45f3ff; text-align: center; text-transform: uppercase; margin-bottom: 5px; }
+        .match-header { display: flex; justify-content: space-between; align-items: center; background: #0b0c10; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 5px solid #ffbd59; }
+        .team-title { font-size: 1.4rem; font-weight: bold; color: #ffffff; }
+        .vs { color: #ffbd59; font-size: 2rem; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 35px; background: #0b0c10; font-size: 0.85rem; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #1f2833; }
+        th { background-color: #1f2833; color: #ffbd59; }
+        .score-badge { background: #ffbd59; color: #0b0c10; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .summary-box { background: #0b0c10; padding: 20px; border-radius: 8px; border: 1px dashed #ffbd59; text-align: center; margin-top: 20px; }
+        .final-verdict { font-size: 1.6rem; color: #ffffff; margin-top: 15px; font-weight: bold; }
+        .highlight { color: #45f3ff; font-size: 1.5rem; }
+        .live-counter { font-size: 3rem; font-weight: bold; color: #45f3ff; font-family: monospace; background: #1f2833; padding: 10px 20px; border-radius: 8px; border: 1px solid #ffbd59; display: inline-block; margin-top: 10px; }
+        @media (max-width: 768px) { table { display: block; overflow-x: auto; white-space: nowrap; } }
+    </style>
+</head>
+<body>
+
+<div class="matrix-container">
+    <div style="display: flex; justify-content: flex-start; margin-bottom: 20px;">
+        <a href="../index.html" style="text-decoration: none;">
+            <button style="background: #ffbd59; color: #0b0c10; padding: 10px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">← Back to Dashboard</button>
+        </a>
+    </div>
+
+    <h1>🪐 Astro-Score Deep Quantum Matrix</h1>
+    <p style="text-align: center; color: #8892b0; margin-top: 0;">Target Date: August 21, 2026 | ♌ Sun in Leo Alignment | AWS Server Cloud Node</p>
+
+    <div style="text-align: center; margin-bottom: 25px;">
+        <div style="color: #ffbd59; font-size: 1.1rem; text-transform: uppercase; font-weight: bold;">AI PREDICTED MATRIX SCORE</div>
+        <div class="live-counter" id="ai-scoreboard">0 : 0</div>
+    </div>
+
+    <div class="match-header">
+        <span class="team-title">🏟️ Arsenal FC</span>
+        <span class="vs">VS</span>
+        <span class="team-title">✈️ Coventry City</span>
+    </div>
+
+    <h2>🏟️ Arsenal FC — Full Lineup Potentials</h2>
+    <table>
+        <thead>
+            <tr><th>Player (11)</th><th>YOB</th><th>Sign</th><th>Planetary Aspect Evaluation</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>David Raya (GK)</td><td>1995</td><td>Virgo ♍</td><td>Mercury sextile core node grants extreme hand-eye coordination.</td><td><span class="score-badge arsenal-score">8.8</span></td></tr>
+            <tr><td>Ben White (DF)</td><td>1997</td><td>Libra ♎</td><td>Sextile aspect from transit Sun in Leo sparks rapid lateral reaction.</td><td><span class="score-badge arsenal-score">8.5</span></td></tr>
+            <tr><td>William Saliba (DF)</td><td>2001</td><td>Aries ♈</td><td>Sun in Leo trine delivers maximum physical core power. Dominance.</td><td><span class="score-badge arsenal-score">9.2</span></td></tr>
+            <tr><td>Gabriel Magalhães (DF)</td><td>1997</td><td>Sagittarius ♐</td><td>Trine aspect from transit Mars. Unlocks aggressive physical shielding.</td><td><span class="score-badge arsenal-score">8.9</span></td></tr>
+            <tr><td>Oleksandr Zinchenko (DF)</td><td>1996</td><td>Sagittarius ♐</td><td>Jupiter harmonic stabilization matrix improves short-pass space vision.</td><td><span class="score-badge arsenal-score">8.4</span></td></tr>
+            <tr><td>Declan Rice (MF)</td><td>1999</td><td>Capricorn ♑</td><td>Pluto square creates severe stamina draining. Heavy interception rate.</td><td><span class="score-badge arsenal-score">8.7</span></td></tr>
+            <tr><td>Martin Ødegaard (MF)</td><td>1998</td><td>Sagittarius ♐</td><td>Full Jupiter conjunction directly unlocks peak playmaker IQ and assists.</td><td><span class="score-badge arsenal-score">9.6</span></td></tr>
+            <tr><td>Mikel Merino (MF)</td><td>1996</td><td>Cancer ♋</td><td>Gemini Moon transit optimizes rapid spatial orientation and tackling.</td><td><span class="score-badge arsenal-score">8.3</span></td></tr>
+            <tr><td>Bukayo Saka (FW)</td><td>2001</td><td>Virgo ♍</td><td>Mars trine generates devastating explosive speed vectors. Danger shots.</td><td><span class="score-badge arsenal-score">9.8</span></td></tr>
+            <tr><td>Kai Havertz (FW)</td><td>1999</td><td>Gemini ♊</td><td>Moon transit in home domicile activates supreme tactical positioning.</td><td><span class="score-badge arsenal-score">9.4</span></td></tr>
+            <tr><td>Gabriel Martinelli (FW)</td><td>2001</td><td>Gemini ♊</td><td>Dual velocity acceleration via Gemini Moon alignment. Complete edge.</td><td><span class="score-badge arsenal-score">9.1</span></td></tr>
+        </tbody>
+    </table>
+
+    <h2>✈️ Coventry City — Full Lineup Potentials</h2>
+    <table>
+        <thead>
+            <tr><th>Player (11)</th><th>YOB</th><th>Sign</th><th>Planetary Aspect Evaluation</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Oliver Dovin (GK)</td><td>2002</td><td>Cancer ♋</td><td>Saturn opposition causes heavy mental fog and slow reflex calibration.</td><td><span class="score-badge coventry-score">6.2</span></td></tr>
+            <tr><td>Milan van Ewijk (DF)</td><td>2000</td><td>Virgo ♍</td><td>Sun transit in 12th house drains physical reserve energy quickly.</td><td><span class="score-badge coventry-score">6.5</span></td></tr>
+            <tr><td>Bobby Thomas (DF)</td><td>2001</td><td>Aquarius ♒</td><td>Uranus square triggers sudden coordination gaps and unforced errors.</td><td><span class="score-badge coventry-score">5.9</span></td></tr>
+            <tr><td>Liam Kitching (DF)</td><td>1999</td><td>Sagittarius ♐</td><td>Direct opposition from Moon causes rapid drop in defensive trap sync.</td><td><span class="score-badge coventry-score">6.1</span></td></tr>
+            <tr><td>Jake Bidwell (DF)</td><td>1993</td><td>Aries ♈</td><td>Mars afflicted transit induces dangerous emotional volatility. Card risk.</td><td><span class="score-badge coventry-score">5.8</span></td></tr>
+            <tr><td>Ben Sheaf (MF)</td><td>1998</td><td>Aquarius ♒</td><td>Severe Saturn restriction matrix paralyzes passing vision and links.</td><td><span class="score-badge coventry-score">6.4</span></td></tr>
+            <tr><td>Josh Eccles (MF)</td><td>2000</td><td>Aries ♈</td><td>Leo Sun aspect reinforces core muscle endurance. Basic blocks.</td><td><span class="score-badge coventry-score">7.2</span></td></tr>
+            <tr><td>Jack Rudoni (MF)</td><td>2001</td><td>Gemini ♊</td><td>Moon conjunction stabilizes counter-attack links. Lone active engine.</td><td><span class="score-badge coventry-score">7.8</span></td></tr>
+            <tr><td>Tatsuhiro Sakamoto (FW)</td><td>1996</td><td>Libra ♎</td><td>Mars sextile supports sharp flanking acceleration. Contained.</td><td><span class="score-badge coventry-score">7.0</span></td></tr>
+            <tr><td>Haji Wright (FW)</td><td>1998</td><td>Aries ♈</td><td>Retrograde Pluto alignment denies final execution vectors. Blocked off.</td><td><span class="score-badge coventry-score">6.6</span></td></tr>
+            <tr><td>Ellis Simms (FW)</td><td>2001</td><td>Capricorn ♑</td><td>Transit Moon forms a blind spot square to natal Sun. Ball isolation.</td><td><span class="score-badge coventry-score">6.3</span></td></tr>
+        </tbody>
+    </table>
+
+    <div class="summary-box">
+        <h2>📊 ASTRO-SCORE TOTAL AGGREGATION</h2>
+        <p style="font-size: 1.1rem;">
+            🏟️ Arsenal Total Power: <span class="highlight" id="ars-total">0</span> 
+            <span style="color: #ffbd59;">|</span> 
+            ✈️ Coventry Total Power: <span class="highlight" id="cov-total">0</span>
+        </p>
+        <p>Dynamic Core Power Disparity: <span style="color: #ffbd59; font-weight: bold;" id="power-gap">+0.0 Matrix Points</span></p>
+        <div class="final-verdict" id="matrix-verdict">Processing metrics...</div>
+    </div>
+</div>
+
+<script src="arsenal-script.js"></script>
+</body>
+</html>
