@@ -73,11 +73,26 @@
     @media(max-width:620px){.team-crest{width:46px;height:46px;border-radius:11px;padding:4px}.team{font-size:14px;gap:6px}.match-teams{gap:9px}.modal .team-crest{width:61px;height:61px}.modal .team-name{font-size:15px}}
     @media(max-width:350px){.team-crest{width:42px;height:42px}.team{font-size:13px}.match-teams{gap:5px}}
 
+  
+    /* Featured fixture is selected automatically from the existing Kyiv-time calendar. */
+    .hero-fixture{position:absolute;left:50%;top:59%;transform:translate(-50%,-50%);width:min(90%,360px);padding:10px 12px 12px;background:linear-gradient(145deg,#061523da,#0c2430de);border:1px solid #7fb4c276;border-radius:15px;box-shadow:0 8px 30px #0006;backdrop-filter:blur(5px);text-align:center;color:#f5fbff}
+    .hero-meta{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;color:#cce4ed;font-weight:650;font-size:12px;line-height:1.2;margin-bottom:7px}
+    .hero-meta strong{color:#9dfadc;font-weight:800}
+    .hero-fixture .match-teams{gap:7px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+    .hero-fixture .team{font-size:13px;gap:4px}
+    .hero-fixture .team-crest{width:36px;height:36px;padding:3px;border-radius:9px}
+    .hero-fixture .score{font-size:29px;padding:8px 10px}
+    .hero-fixture .score .colon{font-size:21px}
+    .hero-fixture .team-name{font-weight:750;line-height:1.15}
+    .hero-fixture .hero-empty{font-size:14px;color:#d3e5ed;padding:12px 4px}
+    @media(max-width:620px){.hero-fixture{top:60%;width:min(92%,330px);padding:8px 9px 9px;border-radius:12px}.hero-meta{font-size:11px;gap:6px;margin-bottom:6px}.hero-fixture .team-crest{width:32px;height:32px;padding:3px}.hero-fixture .team{font-size:12px;gap:4px}.hero-fixture .score{font-size:27px;padding:7px 8px}.hero-fixture .match-teams{gap:6px}}
+    @media(max-width:350px){.hero-fixture .team{font-size:11px}.hero-fixture .score{font-size:25px}.hero-meta{font-size:10px}}
+
   </style>
 </head>
 <body>
   <main class="shell">
-    <header class="header"><div class="brandmark" aria-hidden="true">⚽</div><div><h1 class="brand">Astro Football Predictor</h1><div class="subtitle">Прогноз счёта</div></div></header>
+    <header class="header"><div class="brandmark" aria-hidden="true">⚽</div><div><h1 class="brand">Astro Football Predictor</h1><div class="subtitle">Прогноз счёта</div></div><div class="hero-fixture" id="hero-fixture" role="status" aria-live="polite"></div></header>
     <section class="controls" id="calendar-controls" aria-label="Календарь">
       <div class="field"><div class="label">Страна</div><div class="country-grid" id="countries" role="group" aria-label="Страна"></div></div>
       <div class="league-year"><div class="field"><div class="label">Лига</div><div class="choices" id="leagues" role="group" aria-label="Лига"></div></div><div class="field"><div class="label">Год</div><div class="years" id="years" role="group" aria-label="Год"></div></div></div>
@@ -117,7 +132,26 @@
         $('team-toggle').textContent=state.team||'Все команды';$('team-picker').replaceChildren(button('Все команды','team-chip',!state.team,()=>{state.team='';render();}));for(const t of teams)$('team-picker').append(button(t,'team-chip',state.team===t,()=>{state.team=t;render();$('team-picker').hidden=true;$('team-toggle').setAttribute('aria-expanded','false');}));
         $('date-title').textContent=fullDate(state.date);$('matches').replaceChildren();const filtered=byDate().filter(m=>!state.team||m.home===state.team||m.away===state.team);for(const m of filtered){const b=document.createElement('button');b.type='button';b.className='match';b.setAttribute('aria-label',`${m.time} ${m.home} — ${m.away}, прогноз ${m.score.join(':')}`);const time=document.createElement('span');time.className='fixture-time';time.textContent=m.time;b.append(time,teamsNode(m));b.addEventListener('click',()=>showMatch(m));$('matches').append(b);}
         if(!filtered.length){const el=document.createElement('div');el.className='empty';el.textContent='Нет матчей';$('matches').append(el);}}
-      $('team-toggle').addEventListener('click',()=>{const open=$('team-picker').hidden;$('team-picker').hidden=!open;$('team-toggle').setAttribute('aria-expanded',String(open));});$('close').addEventListener('click',()=>$('match-dialog').close());$('match-dialog').addEventListener('click',e=>{if(e.target===$('match-dialog'))$('match-dialog').close();});render();
+
+      const kyivClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      const fixtureStarts=data.map((m,i)=>({m,i,start:Date.parse(m.date+'T'+m.time+':00Z')})).filter(x=>Number.isFinite(x.start)).sort((a,b)=>a.start-b.start||a.i-b.i);
+      let lastFeatured='';
+      function updateFeatured(){
+        const p=Object.fromEntries(kyivClock.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+        // Compare the calendar's local Kyiv wall-clock times, regardless of device timezone.
+        const now=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);
+        // A recent scheduled kickoff is shown for two hours, without claiming a verified live status.
+        const current=fixtureStarts.filter(x=>x.start<=now&&now-x.start<120*60000).sort((a,b)=>b.start-a.start||a.i-b.i)[0];
+        const candidate=current||fixtureStarts.find(x=>x.start>now);
+        const key=candidate?(current?'scheduled':'next')+'-'+candidate.i:'none';
+        if(key===lastFeatured)return;lastFeatured=key;
+        const target=$('hero-fixture');target.replaceChildren();
+        if(!candidate){const empty=document.createElement('div');empty.className='hero-empty';empty.textContent='Нет предстоящих матчей';target.append(empty);return;}
+        const m=candidate.m, meta=document.createElement('div'),title=document.createElement('strong'),time=document.createElement('span');
+        meta.className='hero-meta';title.textContent=current?'Матч по расписанию':'Ближайший матч';time.textContent=fullDate(m.date)+' · '+m.time;meta.append(title,time);
+        target.append(meta,teamsNode(m));
+      }
+      $('team-toggle').addEventListener('click',()=>{const open=$('team-picker').hidden;$('team-picker').hidden=!open;$('team-toggle').setAttribute('aria-expanded',String(open));});$('close').addEventListener('click',()=>$('match-dialog').close());$('match-dialog').addEventListener('click',e=>{if(e.target===$('match-dialog'))$('match-dialog').close();});render();updateFeatured();setInterval(updateFeatured,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateFeatured();});
     })();
   </script>
 </body>
