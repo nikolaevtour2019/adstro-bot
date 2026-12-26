@@ -40,6 +40,23 @@
     @media(max-width:620px){.header{min-height:0;padding:14px 13px}.header::before{left:0;right:0;width:100%;transform:none;background-size:cover;background-position:center;mask-image:none}.header::after{background:linear-gradient(180deg,#04101dc0 0%,#04101d18 35%,transparent 62%)}}
     @media(max-width:350px){.header{padding:12px 10px}}
 
+  
+    /* Country selectors in the national flag colors. */
+    .country-grid{gap:11px}
+    .country[data-country]{position:relative;isolation:isolate;overflow:hidden;justify-content:center;min-height:60px;padding:8px 6px;border:2px solid #334759;background:var(--national-colors);color:#fff;box-shadow:0 3px 10px #0004;transition:box-shadow .16s,border-color .16s,transform .16s}
+    .country[data-country=EPL]{--national-colors:linear-gradient(90deg,transparent 43%,#ce1126 43%,#ce1126 57%,transparent 57%),linear-gradient(0deg,transparent 38%,#ce1126 38%,#ce1126 62%,transparent 62%),#f7f7f4}
+    .country[data-country=SerieA]{--national-colors:linear-gradient(90deg,#009246 0%,#009246 33.333%,#f4f5f0 33.333%,#f4f5f0 66.666%,#ce2b37 66.666%,#ce2b37 100%)}
+    .country[data-country=LaLiga]{--national-colors:linear-gradient(180deg,#aa151b 0%,#aa151b 25%,#f1bf00 25%,#f1bf00 75%,#aa151b 75%,#aa151b 100%)}
+    .country[data-country=Ligue1]{--national-colors:linear-gradient(90deg,#002395 0%,#002395 33.333%,#f6f6f4 33.333%,#f6f6f4 66.666%,#ed2939 66.666%,#ed2939 100%)}
+    .country[data-country]::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000000a,#00000023);pointer-events:none}
+    .country[data-country] .flag{display:none}
+    .country[data-country] .country-name{background:#07111deb;border:1px solid #ffffff22;border-radius:9px;padding:6px 12px;color:#fff;font-weight:800;line-height:1.25;text-shadow:0 1px 3px #0006;box-shadow:0 2px 8px #0004}
+    .country[data-country][aria-pressed=true]{border-color:#77fdd2;box-shadow:0 0 0 2px #142a2a,0 0 0 3px #65e3bb,0 0 16px #65e3bb72}
+    .country[data-country][aria-pressed=true] .country-name{background:#0a2928f5;color:#d9fff3;border-color:#65e3bb88}
+    .country[data-country]:hover{transform:translateY(-1px)}
+    .country[data-country]:active{transform:scale(.98)}
+    @media(max-width:620px){.country-grid{gap:10px}.country[data-country]{min-height:54px;padding:6px}.country[data-country] .country-name{padding:5px 10px;font-size:15px}}
+
   </style>
 </head>
 <body>
@@ -73,7 +90,7 @@
       function scoreNode(score){let el=document.createElement('div');el.className='score';for(let i=0;i<3;i++){const s=document.createElement('span');s.textContent=i===1?':':String(score[i===0?0:1]);if(i===1)s.className='colon';el.append(s);}return el;}
       function teamsNode(m){let row=document.createElement('div');row.className='match-teams';const h=document.createElement('div'),a=document.createElement('div');h.className=a.className='team';h.textContent=m.home;a.textContent=m.away;row.append(h,scoreNode(m.score),a);return row;}
       function showMatch(m){$('modal-league').textContent=`${leagues[m.league].flag} ${leagues[m.league].country} · ${leagues[m.league].league}`;$('modal-date').textContent=`${fullDate(m.date)} · ${m.time}`;$('modal-match').replaceChildren(...teamsNode(m).childNodes);$('match-dialog').showModal();}
-      function render(){reconcile();$('countries').replaceChildren();for(const [key,v] of Object.entries(leagues)){const b=button('', 'country', key===state.league,()=>{state.league=key;state.team='';render();});const flag=document.createElement('span'),name=document.createElement('span');flag.className='flag';flag.textContent=v.flag;name.textContent=v.country;b.append(flag,name);$('countries').append(b);}
+      function render(){reconcile();$('countries').replaceChildren();for(const [key,v] of Object.entries(leagues)){const b=button('', 'country', key===state.league,()=>{state.league=key;state.team='';render();});b.dataset.country=key;const name=document.createElement('span');name.className='country-name';name.textContent=v.country;b.append(name);$('countries').append(b);}
         $('leagues').replaceChildren(button(leagues[state.league].league,'choice',true,()=>{state.team='';render();}));
         $('years').replaceChildren();for(const y of years){const b=button(y,'choice',state.year===y,()=>{state.year=y;state.date='';state.team='';render();});b.disabled=!byLeague().some(m=>m.date.startsWith(y));$('years').append(b);}
         $('dates').replaceChildren();for(const date of dates()){const b=button('','date',state.date===date,()=>{state.date=date;state.team='';render();});const [,m,d]=date.split('-'),day=document.createElement('strong'),month=document.createElement('span');day.textContent=String(Number(d));month.textContent=months[Number(m)-1];b.setAttribute('aria-label',fullDate(date));b.append(day,month);$('dates').append(b);}
