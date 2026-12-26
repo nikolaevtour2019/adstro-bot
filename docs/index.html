@@ -32,24 +32,19 @@
     @media(max-width:350px){.header{padding:12px 10px;gap:8px}.header .brandmark{width:35px;height:35px;font-size:20px}.header .brand{font-size:17px}}
 
   
-    /* The central football calendar action. */
-    .header{min-height:270px;align-items:flex-start;padding:22px 24px;background:#061323}
-    .header::before{background-position:center center;background-size:auto 100%;mask-image:linear-gradient(90deg,transparent 17%,#000 34%,#000 66%,transparent 83%)}
-    .header::after{background:linear-gradient(180deg,#0613239c 0%,transparent 35%,transparent 75%,#06132330 100%)}
-    .hero-action{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:194px;padding:13px 22px;border-radius:16px;border:1px solid #b1ffe7;background:linear-gradient(145deg,#217f6e,#10594f);box-shadow:0 8px 25px #0009,0 0 22px #65e3bb38;color:#fff;text-shadow:0 1px 3px #0005;line-height:1.15;transition:box-shadow .15s,transform .15s}
-    .hero-action strong{font-size:23px;font-weight:850;letter-spacing:.15px;white-space:nowrap}
-    .hero-action span{font-size:13px;font-weight:650;color:#d9f9ed}
-    .hero-action:hover{box-shadow:0 9px 28px #0009,0 0 30px #65e3bb6b;transform:translate(-50%,-50%) scale(1.035)}
-    .hero-action:active{transform:translate(-50%,-50%) scale(.98)}
-    #calendar-controls{scroll-margin-top:12px}
-    @media(max-width:620px){.header{min-height:0;padding:14px 13px}.header::before{background-size:cover;background-position:center;mask-image:none}.header::after{background:linear-gradient(180deg,#04101dc0 0%,#04101d18 35%,transparent 62%)}.hero-action{top:49%;min-width:170px;padding:11px 18px;border-radius:14px}.hero-action strong{font-size:22px}.hero-action span{font-size:12px}}
-    @media(max-width:350px){.header{padding:12px 10px}.hero-action{min-width:150px;padding:9px 14px}.hero-action strong{font-size:20px}}
+
+    /* The calendar is the home screen – no intermediate launch action. */
+    .header{min-height:258px;align-items:flex-start;padding:22px 24px;background:radial-gradient(ellipse at center,#10304b,#061323 70%)}
+    .header::before{left:50%;right:auto;width:min(100%,388px);transform:translateX(-50%);background-position:center center;background-size:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 90%,transparent 100%)}
+    .header::after{background:linear-gradient(180deg,#0613236b 0%,transparent 35%,transparent 80%,#06132326 100%)}
+    @media(max-width:620px){.header{min-height:0;padding:14px 13px}.header::before{left:0;right:0;width:100%;transform:none;background-size:cover;background-position:center;mask-image:none}.header::after{background:linear-gradient(180deg,#04101dc0 0%,#04101d18 35%,transparent 62%)}}
+    @media(max-width:350px){.header{padding:12px 10px}}
 
   </style>
 </head>
 <body>
   <main class="shell">
-    <header class="header"><div class="brandmark" aria-hidden="true">⚽</div><div><h1 class="brand">Astro Football Predictor</h1><div class="subtitle">Прогноз счёта</div></div><button type="button" class="hero-action" id="open-matches" aria-controls="calendar-controls"><strong>⚽ Матчи</strong><span>Нажми сюда</span></button></header>
+    <header class="header"><div class="brandmark" aria-hidden="true">⚽</div><div><h1 class="brand">Astro Football Predictor</h1><div class="subtitle">Прогноз счёта</div></div></header>
     <section class="controls" id="calendar-controls" aria-label="Календарь">
       <div class="field"><div class="label">Страна</div><div class="country-grid" id="countries" role="group" aria-label="Страна"></div></div>
       <div class="league-year"><div class="field"><div class="label">Лига</div><div class="choices" id="leagues" role="group" aria-label="Лига"></div></div><div class="field"><div class="label">Год</div><div class="years" id="years" role="group" aria-label="Год"></div></div></div>
@@ -86,7 +81,7 @@
         $('team-toggle').textContent=state.team||'Все команды';$('team-picker').replaceChildren(button('Все команды','team-chip',!state.team,()=>{state.team='';render();}));for(const t of teams)$('team-picker').append(button(t,'team-chip',state.team===t,()=>{state.team=t;render();$('team-picker').hidden=true;$('team-toggle').setAttribute('aria-expanded','false');}));
         $('date-title').textContent=fullDate(state.date);$('matches').replaceChildren();const filtered=byDate().filter(m=>!state.team||m.home===state.team||m.away===state.team);for(const m of filtered){const b=document.createElement('button');b.type='button';b.className='match';b.setAttribute('aria-label',`${m.time} ${m.home} — ${m.away}, прогноз ${m.score.join(':')}`);const time=document.createElement('span');time.className='fixture-time';time.textContent=m.time;b.append(time,teamsNode(m));b.addEventListener('click',()=>showMatch(m));$('matches').append(b);}
         if(!filtered.length){const el=document.createElement('div');el.className='empty';el.textContent='Нет матчей';$('matches').append(el);}}
-      $('open-matches').addEventListener('click',()=>{const panel=$('calendar-controls');panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});panel.querySelector('button[aria-pressed="true"]')?.focus({preventScroll:true});});$('team-toggle').addEventListener('click',()=>{const open=$('team-picker').hidden;$('team-picker').hidden=!open;$('team-toggle').setAttribute('aria-expanded',String(open));});$('close').addEventListener('click',()=>$('match-dialog').close());$('match-dialog').addEventListener('click',e=>{if(e.target===$('match-dialog'))$('match-dialog').close();});render();
+      $('team-toggle').addEventListener('click',()=>{const open=$('team-picker').hidden;$('team-picker').hidden=!open;$('team-toggle').setAttribute('aria-expanded',String(open));});$('close').addEventListener('click',()=>$('match-dialog').close());$('match-dialog').addEventListener('click',e=>{if(e.target===$('match-dialog'))$('match-dialog').close();});render();
     })();
   </script>
 </body>
