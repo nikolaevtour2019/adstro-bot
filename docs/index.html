@@ -77,7 +77,7 @@
     /* Featured fixture is selected automatically from the existing Kyiv-time calendar. */
     .hero-fixture{position:absolute;left:50%;top:59%;transform:translate(-50%,-50%);width:min(90%,360px);padding:10px 12px 12px;background:linear-gradient(145deg,#061523da,#0c2430de);border:1px solid #7fb4c276;border-radius:15px;box-shadow:0 8px 30px #0006;backdrop-filter:blur(5px);text-align:center;color:#f5fbff}
     .hero-meta{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;color:#cce4ed;font-weight:650;font-size:12px;line-height:1.2;margin-bottom:7px}
-    .hero-meta strong{color:#9dfadc;font-weight:800}
+    .hero-meta strong{color:#9dfadc;font-weight:800}.hero-fixture[data-mode=next] .hero-meta strong{font-size:12px;letter-spacing:.45px}
     .hero-fixture .match-teams{gap:7px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
     .hero-fixture .team{font-size:13px;gap:4px}
     .hero-fixture .team-crest{width:36px;height:36px;padding:3px;border-radius:9px}
@@ -181,7 +181,7 @@
         const target=$('hero-fixture');target.replaceChildren();target.dataset.mode=mode;
         if(!m){const empty=document.createElement('div');empty.className='hero-empty';empty.textContent='Нет предстоящих матчей';target.append(empty);return;}
         const meta=document.createElement('div'),title=document.createElement('strong'),time=document.createElement('span');
-        meta.className='hero-meta';title.textContent=live?'LIVE'+(live.minute?' · '+live.minute:''):pending?'Счёт недоступен':'Ближайший матч · прогноз';
+        meta.className='hero-meta';title.textContent=live?'LIVE'+(live.minute?' · '+live.minute:''):pending?'Счёт недоступен':'ПРОГНОЗ СЧЁТА';
         time.textContent=fullDate(m.date)+' · '+m.time;meta.append(title,time);
         target.append(meta,live?liveTeamsNode(live):teamsNode({...m,score}));
       }
